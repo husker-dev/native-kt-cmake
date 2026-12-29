@@ -14,15 +14,16 @@ include(FetchContent)
 FetchContent_Declare(
         nativekt
         GIT_REPOSITORY https://github.com/husker-dev/native-kt-cmake.git
-        GIT_TAG        4.1.4
+        GIT_TAG        4.1.5
 )
 FetchContent_MakeAvailable(nativekt)
 
-# Create the target (must be OBJECT)
-add_library(my_lib OBJECT main.c)
+# Generate bindings
+nativekt_generate("nativekt.toml")
 
-# Generate and link bindings
-nativekt_configure(my_lib "nativekt.toml")
+# Link with the target (must be OBJECT)
+# add_library(my_lib OBJECT main.c)
+target_link_libraries(my_lib PRIVATE NativeKt::bindings)
 ```
 
 #### C/C++/ObjC
