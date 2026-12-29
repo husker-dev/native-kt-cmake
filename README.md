@@ -18,12 +18,11 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(nativekt)
 
-# Generate bindings
-nativekt_generate("nativekt.toml")
+# Create the target (must be OBJECT)
+add_library(my_lib OBJECT main.c)
 
-# Link with the target (must be OBJECT)
-# add_library(my_lib OBJECT main.c)
-target_link_libraries(my_lib PRIVATE NativeKt::bindings)
+# Generate and link bindings
+nativekt_configure(my_lib "nativekt.toml")
 ```
 
 #### C/C++/ObjC
